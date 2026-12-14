@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+/*
+ * STRICT 5-COLOR PALETTE
+ * Primary Accent: #FF6D29
+ * Warm Umber:     #453027
+ * Deep Charcoal:  #161316
+ * Silver Gray:    #BABABA
+ * Pure White:     #FFFFFF
+ */
+
+:root {
+  --color-accent: #FF6D29;
+  --color-umber: #453027;
+  --color-bg: #161316;
+  --color-muted: #BABABA;
+  --color-white: #FFFFFF;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #161316;
+  color: #FFFFFF;
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.01em;
+}
+
+code,
+pre,
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.bg-palette-ambient {
+  background:
+    radial-gradient(circle at 12% 78%, rgba(255, 109, 41, 0.16) 0%, rgba(69, 48, 39, 0.24) 34%, rgba(22, 19, 22, 0.96) 72%),
+    radial-gradient(circle at 88% 18%, rgba(69, 48, 39, 0.30) 0%, rgba(22, 19, 22, 1) 60%),
+    #161316;
+}
+
+/* Enhanced question studio panel with subtle corner warmth & glow */
+.logic-panel {
+  position: relative;
+  border: 1px solid #453027;
+  background-color: rgba(22, 19, 22, 0.94);
+  box-shadow:
+    inset 0 0 36px -22px rgba(255, 109, 41, 0.28),
+    0 0 28px -16px rgba(255, 109, 41, 0.22);
+}
