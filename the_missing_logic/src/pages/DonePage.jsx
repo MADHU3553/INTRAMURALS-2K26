@@ -8,11 +8,14 @@ import { loadExamState, lockExam } from '../utils/storage';
 async function postWithBackoff(url, payload, maxAttempts = 4) {
   let lastError = 'Submission failed. Please retry or use the link below.';
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timeoutId = controller ? setTimeout(() => controller.abort(), 9000) : null;
     try {
       const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload),
+        signal: controller ? controller.signal : undefined,
       });
       if (!res.ok) {
         lastError = `Server busy (HTTP ${res.status}). Retrying or please click submit again.`;
@@ -34,7 +37,9 @@ async function postWithBackoff(url, payload, maxAttempts = 4) {
         lastError = json.error || lastError;
       }
     } catch {
-      lastError = 'Network error or high server traffic while saving result. Please retry.';
+      lastError = 'Network timeout or high traffic while saving result. Please retry.';
+    } finally {
+      if (timeoutId) clearTimeout(timeoutId);
     }
 
     if (attempt < maxAttempts) {
@@ -43,6 +48,31 @@ async function postWithBackoff(url, payload, maxAttempts = 4) {
     }
   }
   return { ok: false, error: lastError };
+}
+
+function buildPrefilledFormUrl(results, participant = {}) {
+  const keys = EXAM_CONFIG.finalFormPrefillKeys;
+  if (!keys) return EXAM_CONFIG.finalFormUrl;
+
+  const params = new URLSearchParams();
+  params.set('usp', 'pp_url');
+  const fullName = String(participant.fullName || '').trim();
+  const rollNo = String(participant.rollNo || '').trim().toUpperCase();
+  const email = String(participant.email || '').trim();
+  const branch = String(participant.branch || '').trim().toUpperCase();
+  const mobile = String(participant.mobile || '').trim();
+
+  if (keys.fullName && fullName) params.set(keys.fullName, fullName);
+  if (keys.rollNo && rollNo) params.set(keys.rollNo, rollNo);
+  if (keys.email && email) params.set(keys.email, email);
+  if (keys.branch && branch) params.set(keys.branch, branch);
+  if (keys.mobile && mobile) params.set(keys.mobile, mobile);
+  if (keys.totalScore) params.set(keys.totalScore, String(results.totalScore));
+  if (keys.violations) params.set(keys.violations, String(results.violations));
+  if (keys.timeTaken) params.set(keys.timeTaken, String(results.timeTakenFormatted || '00:00'));
+
+  const separator = EXAM_CONFIG.finalFormUrl.includes('?') ? '&' : '?';
+  return `${EXAM_CONFIG.finalFormUrl}${separator}${params.toString()}`;
 }
 
 export default function DonePage() {
@@ -94,19 +124,10 @@ export default function DonePage() {
     [state.answers, state.startTime, state.finishedAt, state.violations]
   );
 
-  const prefilledBackupFormUrl = useMemo(() => {
-    const keys = EXAM_CONFIG.finalFormPrefillKeys;
-    if (!keys) return EXAM_CONFIG.finalFormUrl;
-
-    const params = new URLSearchParams();
-    params.set('usp', 'pp_url');
-    if (keys.totalScore) params.set(keys.totalScore, String(results.totalScore));
-    if (keys.violations) params.set(keys.violations, String(results.violations));
-    if (keys.timeTaken) params.set(keys.timeTaken, results.timeTakenFormatted);
-
-    const separator = EXAM_CONFIG.finalFormUrl.includes('?') ? '&' : '?';
-    return `${EXAM_CONFIG.finalFormUrl}${separator}${params.toString()}`;
-  }, [results]);
+  const prefilledBackupFormUrl = useMemo(
+    () => buildPrefilledFormUrl(results, submittedRecord || formData),
+    [results, formData, submittedRecord]
+  );
 
   const handleFieldChange = (field, val) => {
     setFormData((prev) => ({ ...prev, [field]: val }));
@@ -172,7 +193,7 @@ export default function DonePage() {
       }
 
       setSubmittedRecord(payload);
-      window.location.assign(prefilledBackupFormUrl);
+      window.location.assign(buildPrefilledFormUrl(results, payload));
     } catch {
       setSubmitError('Network error while saving result. Please retry.');
     } finally {

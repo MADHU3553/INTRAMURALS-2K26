@@ -1,3 +1,4 @@
+import { EXAM_CONFIG } from '../config/examConfig.js';
 import { QUESTIONS } from '../data/questions.js';
 import { hashAnswer, sha256Hex } from './hash.js';
 
@@ -98,7 +99,10 @@ export function calculateResults(answers = {}, startTime, finishedAt, violations
   }
 
   const elapsedMs = startTime && finishedAt ? Math.max(0, finishedAt - startTime) : 0;
-  const elapsedSeconds = Math.floor(elapsedMs / 1000);
+  const elapsedSeconds = Math.min(
+    EXAM_CONFIG.durationSeconds,
+    Math.max(0, Math.floor(elapsedMs / 1000))
+  );
   const mins = Math.floor(elapsedSeconds / 60);
   const secs = elapsedSeconds % 60;
   const timeTakenFormatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;

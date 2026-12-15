@@ -1,11 +1,12 @@
 /**
- * Central configuration for "The Missing Logic" (Single 45-Minute Event | 15 Questions | 50 Marks).
+ * Central configuration for "The Missing Logic" (Single 45-Minute Event | 15 Questions | 30 Marks).
  */
 export const EXAM_CONFIG = {
   eventTitle: 'THE MISSING LOGIC',
   eventTagline: 'Find the gap. Write the logic. Make it work.',
   durationSeconds: 45 * 60, // 45 minutes
   maxViolations: 3,
+  maxScore: 30,
 
   // Form 1: Initial Registration Form (https://forms.gle/GFR1pN67VFCELjwm6)
   initialFormUrl:
@@ -17,10 +18,14 @@ export const EXAM_CONFIG = {
   finalFormUrl:
     'https://docs.google.com/forms/d/e/1FAIpQLSdUqUfYDwjBppXU7xGZQGQXUcQfp81aKWUzCFKskBOyGKisPQ/viewform',
   finalFormPrefillKeys: {
+    fullName: 'entry.1678347786',
+    rollNo: 'entry.487942322',
+    email: 'entry.415234638',
+    branch: 'entry.1156551139',
+    mobile: 'entry.100363023',
     totalScore: 'entry.986004324',
     violations: 'entry.1343347884',
     timeTaken: 'entry.1712831295',
-    verificationCode: null,
   },
 
   // Google Apps Script Web App URL for Google Sheet + /admin Leaderboard

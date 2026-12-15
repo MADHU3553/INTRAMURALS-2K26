@@ -31,7 +31,9 @@ export function useExamProctoring({
 
   const violationsRef = useRef(violations);
   const logRef = useRef(violationLog);
+  const blockReasonRef = useRef(blockReason);
   const lastStrikeAtRef = useRef(0);
+  const resumeGraceUntilRef = useRef(0);
   const maxTriggeredRef = useRef(false);
 
   useEffect(() => {
@@ -42,13 +44,23 @@ export function useExamProctoring({
     logRef.current = violationLog;
   }, [violationLog]);
 
+  useEffect(() => {
+    blockReasonRef.current = blockReason;
+  }, [blockReason]);
+
   const recordViolation = useCallback(
     (reasonCode, humanMessage) => {
       if (!enabled || maxTriggeredRef.current) return;
 
       const now = Date.now();
+      // Do not stack duplicate strikes while the security overlay is already paused/blocking
+      if (blockReasonRef.current !== null) return;
+      // Ignore brief fullscreen transition flutter right after starting or resuming
+      if (reasonCode !== 'TAB_SWITCH' && now < resumeGraceUntilRef.current) return;
+
       // Prevent double-counting when blur + visibilitychange + fullscreenchange fire together
-      if (now - lastStrikeAtRef.current < 700) {
+      if (now - lastStrikeAtRef.current < 1000) {
+        blockReasonRef.current = reasonCode;
         setBlockReason((prev) => prev || reasonCode);
         return;
       }
@@ -65,6 +77,7 @@ export function useExamProctoring({
 
       violationsRef.current = nextCount;
       logRef.current = nextLog;
+      blockReasonRef.current = reasonCode;
       setViolations(nextCount);
       setViolationLog(nextLog);
       setBlockReason(reasonCode);
@@ -84,7 +97,9 @@ export function useExamProctoring({
   );
 
   const requestFullscreenAndResume = useCallback(async () => {
+    resumeGraceUntilRef.current = Date.now() + 1200;
     if (!isFullscreenSupported()) {
+      blockReasonRef.current = null;
       setBlockReason(null);
       return;
     }
@@ -96,6 +111,7 @@ export function useExamProctoring({
       // Browser may block if not user-gesture; overlay stays if still not fullscreen
     }
     if (document.fullscreenElement) {
+      blockReasonRef.current = null;
       setBlockReason(null);
     }
   }, []);
@@ -103,12 +119,19 @@ export function useExamProctoring({
   useEffect(() => {
     if (!enabled) return;
 
+    resumeGraceUntilRef.current = Date.now() + 1000;
+    let blurTimer = null;
+
     const handleFullscreenChange = () => {
       if (!isFullscreenSupported()) return;
       if (!document.fullscreenElement) {
         recordViolation('FULLSCREEN_EXIT', 'Exited fullscreen mode during active exam.');
-      } else {
-        setBlockReason((prev) => (prev === 'FULLSCREEN_EXIT' || prev === 'FULLSCREEN_REQUIRED' ? null : prev));
+      } else if (
+        blockReasonRef.current === 'FULLSCREEN_EXIT' ||
+        blockReasonRef.current === 'FULLSCREEN_REQUIRED'
+      ) {
+        blockReasonRef.current = null;
+        setBlockReason(null);
       }
     };
 
@@ -119,7 +142,19 @@ export function useExamProctoring({
     };
 
     const handleWindowBlur = () => {
-      recordViolation('FOCUS_LOST', 'Window lost focus during active exam.');
+      if (blurTimer) clearTimeout(blurTimer);
+      blurTimer = setTimeout(() => {
+        if (!document.hasFocus()) {
+          recordViolation('FOCUS_LOST', 'Window lost focus during active exam.');
+        }
+      }, 120);
+    };
+
+    const handleWindowFocus = () => {
+      if (blurTimer) {
+        clearTimeout(blurTimer);
+        blurTimer = null;
+      }
     };
 
     const handleContextMenu = (e) => {
@@ -148,6 +183,7 @@ export function useExamProctoring({
     document.addEventListener('fullscreenchange', handleFullscreenChange);
     document.addEventListener('visibilitychange', handleVisibilityChange);
     window.addEventListener('blur', handleWindowBlur);
+    window.addEventListener('focus', handleWindowFocus);
     document.addEventListener('contextmenu', handleContextMenu);
     document.addEventListener('copy', handleClipboard);
     document.addEventListener('cut', handleClipboard);
@@ -155,9 +191,11 @@ export function useExamProctoring({
     window.addEventListener('keydown', handleKeyDown, true);
 
     return () => {
+      if (blurTimer) clearTimeout(blurTimer);
       document.removeEventListener('fullscreenchange', handleFullscreenChange);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       window.removeEventListener('blur', handleWindowBlur);
+      window.removeEventListener('focus', handleWindowFocus);
       document.removeEventListener('contextmenu', handleContextMenu);
       document.removeEventListener('copy', handleClipboard);
       document.removeEventListener('cut', handleClipboard);
@@ -172,9 +210,12 @@ export function useExamProctoring({
     blockReason,
     requestFullscreenAndResume,
     dismissFocusWarning: () => {
+      resumeGraceUntilRef.current = Date.now() + 1200;
       if (!isFullscreenSupported() || document.fullscreenElement) {
+        blockReasonRef.current = null;
         setBlockReason(null);
       } else {
+        blockReasonRef.current = 'FULLSCREEN_REQUIRED';
         setBlockReason('FULLSCREEN_REQUIRED');
       }
     },

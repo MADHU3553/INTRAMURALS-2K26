@@ -168,13 +168,14 @@ export function saveCurrentIndex(index) {
 }
 
 export function lockExam(reason = 'SUBMITTED') {
-  const now = Date.now();
+  const existingFinishedAt = Number(localStorage.getItem(storageKeys.finishedAt) || 0);
+  const finishedAt = existingFinishedAt > 0 ? existingFinishedAt : Date.now();
   localStorage.setItem(storageKeys.locked, 'true');
   localStorage.setItem(storageKeys.lockReason, reason);
-  if (!localStorage.getItem(storageKeys.finishedAt)) {
-    localStorage.setItem(storageKeys.finishedAt, String(now));
+  if (!existingFinishedAt) {
+    localStorage.setItem(storageKeys.finishedAt, String(finishedAt));
   }
-  return now;
+  return finishedAt;
 }
 
 export function setFormConfirmed(value) {

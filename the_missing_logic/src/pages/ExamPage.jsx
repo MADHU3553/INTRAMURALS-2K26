@@ -68,8 +68,13 @@ export default function ExamPage() {
     }
     if (!initialState.startTime) {
       navigate('/', { replace: true });
+      return;
     }
-  }, [initialState.locked, initialState.startTime, navigate]);
+    if ((initialState.violations || 0) >= EXAM_CONFIG.maxViolations) {
+      lockExam('VIOLATION_LIMIT');
+      navigate('/done', { replace: true });
+    }
+  }, [initialState.locked, initialState.startTime, initialState.violations, navigate]);
 
   const finishAndLock = useCallback(
     (reason) => {
@@ -204,7 +209,7 @@ export default function ExamPage() {
           <div className="flex items-center gap-1.5 sm:gap-3">
             {/* Strike Indicator */}
             <div className="flex items-center gap-1.5 border border-[#453027] bg-[#161316] px-2 py-1 sm:gap-2 sm:px-3 sm:py-1.5">
-              <span className="hidden text-xs font-medium text-[#BABABA] sm:inline sm:text-sm">
+              <span className="text-[11px] font-medium text-[#BABABA] sm:text-sm">
                 Strikes
               </span>
               {Array.from({ length: EXAM_CONFIG.maxViolations }).map((_, i) => (

@@ -1,13 +1,6 @@
 /**
- * THE MISSING LOGIC — FINAL 15-QUESTION EVENT BANK (45 Minutes | 50 Marks)
- * Q1-Q5  : Fill-the-Logic MCQs (patch_slot, 2m each = 10m)
- * Q6-Q9  : Code Ordering (arrange, 3m each = 12m)
- * Q10    : Number Spiral (numeric + diagram, 4m)
- * Q11    : The 1,000 Lockers (numeric + interactive simulator, 4m)
- * Q12    : Guaranteed Color Match (numeric + interactive marble box, 4m)
- * Q13    : Bit Flip (numeric + 7-bit register visualizer, 4m)
- * Q14    : Level 11 — The Negative Trap (array_neg, 4m)
- * Q15    : N-Horses Coverage (n_horses 5x5 board, 8m)
+ * THE MISSING LOGIC — FINAL 15-QUESTION EVENT BANK (45 Minutes | 30 Marks)
+ * All 15 questions (Q1-Q15) carry 2 marks each = 30 Marks total.
  *
  * NOTE: Marks & topic labels are internal for grading and NEVER displayed to participants.
  */
@@ -133,7 +126,7 @@ export const QUESTIONS = [
   {
     id: 'Q6',
     type: 'arrange',
-    marks: 3,
+    marks: 2,
     prompt: 'Reverse a Singly Linked List — Arrange the 4 lines inside while (curr != NULL): to reverse a singly linked list in-place without losing the rest of the list.',
     lines: [
       { id: '1', text: 'curr.next = prev' },
@@ -146,7 +139,7 @@ export const QUESTIONS = [
   {
     id: 'Q7',
     type: 'arrange',
-    marks: 3,
+    marks: 2,
     prompt: 'Euclidean GCD — Arrange these 4 lines inside function gcd(a, b): to compute the Greatest Common Divisor of two non-negative integers a and b.',
     lines: [
       { id: '1', text: 'rem = a % b' },
@@ -159,7 +152,7 @@ export const QUESTIONS = [
   {
     id: 'Q8',
     type: 'arrange',
-    marks: 3,
+    marks: 2,
     prompt: 'Insertion Sort (Inner Pass) — Arrange these 5 lines inside for i = 1 to n - 1: to shift elements greater than key to the right and place key in its sorted position.',
     lines: [
       { id: '1', text: 'A[j + 1] = A[j]' },
@@ -173,7 +166,7 @@ export const QUESTIONS = [
   {
     id: 'Q9',
     type: 'arrange',
-    marks: 3,
+    marks: 2,
     prompt: 'Breadth-First Search (BFS) — Arrange these 5 lines inside function bfs(start, adj, visited): to perform a standard BFS traversal from start.',
     lines: [
       { id: '1', text: 'for v in adj[u]:' },
@@ -191,7 +184,7 @@ export const QUESTIONS = [
   {
     id: 'Q10',
     type: 'numeric',
-    marks: 4,
+    marks: 2,
     prompt: 'A number spiral is an infinite grid whose upper-left square has number 1 (first five layers shown). Deduce the layer pattern and find the exact number located at row y = 12 and column x = 7 (1-indexed from top-left).',
     image: '/q11_spiral.png',
     imageAlt: 'First five layers of the number spiral grid',
@@ -205,7 +198,7 @@ export const QUESTIONS = [
   {
     id: 'Q11',
     type: 'numeric',
-    marks: 4,
+    marks: 2,
     visualType: 'lockers',
     prompt: 'There are 1,000 lockers numbered 1 to 1000, all initially closed. In Pass 1 you toggle every locker; in Pass 2 every 2nd locker; in Pass k every k-th locker up to Pass 1000. The sample trace below shows Initial State and Passes 1 to 3 on Lockers #1–#12. How many lockers remain open out of 1,000 after Pass 1,000?',
     answerHash: '76cc4a2e10c319d68b39de829c0be63d435b3186d50999f11dc56a550d7a8213',
@@ -213,7 +206,7 @@ export const QUESTIONS = [
   {
     id: 'Q12',
     type: 'numeric',
-    marks: 4,
+    marks: 2,
     visualType: 'marbles',
     prompt: 'A box contains 12 Red, 15 Blue, 9 Green, and 7 Yellow marbles. You draw marbles blindly one by one without replacement. What is the minimum number of marbles you must draw to be certain of having at least 4 marbles of the same color?',
     answerHash: '3ea05ce8de1dd8cf2909063525070fa8ebca117c26086f79ffe49f66495c5fb3',
@@ -221,14 +214,14 @@ export const QUESTIONS = [
   {
     id: 'Q13',
     type: 'numeric',
-    marks: 4,
+    marks: 2,
     prompt: 'The system stores its security key as the binary representation of 77. You are allowed to flip exactly one bit of 77 to make the resulting value as large as possible. What is the maximum resulting integer?',
     answerHash: '143cf242ab15f18e8e4ce06225bdd797382f6b19c1cbe8bc99eb41bbef869ce0',
   },
   {
     id: 'Q14',
     type: 'array_neg',
-    marks: 4,
+    marks: 2,
     lang: 'pseudocode',
     prompt: 'The system needs to find the largest value from a stream of numbers, but this function fails on an unusual input. Enter the smallest possible input array (e.g. [x]) that proves findMax is incorrect.',
     code: `int findMax(vector<int>& a) {
@@ -244,7 +237,7 @@ export const QUESTIONS = [
   {
     id: 'Q15',
     type: 'n_horses',
-    marks: 8,
+    marks: 2,
     boardSize: 5,
     prompt: 'Place exactly 5 horses on the 5×5 board so that every single square on the board is either occupied by a horse or attacked by at least one horse via an L-shaped knight move.',
     answerHash: 'e5a4161748f10bb0914ca5067299c8dd0867e819024c63cc3bfb9d9e523559c1',

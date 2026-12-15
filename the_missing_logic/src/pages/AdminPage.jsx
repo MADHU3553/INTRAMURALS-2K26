@@ -234,7 +234,10 @@ export default function AdminPage() {
           <div className="logic-panel p-4">
             <p className="text-xs text-[#BABABA]">Highest Score</p>
             <p className="mt-1 font-mono text-2xl font-bold text-[#FF6D29]">
-              {topScore} <span className="text-sm font-normal text-[#BABABA]">/ 50</span>
+              {topScore}{' '}
+              <span className="text-sm font-normal text-[#BABABA]">
+                / {EXAM_CONFIG.maxScore}
+              </span>
             </p>
           </div>
           <div className="logic-panel p-4">
@@ -273,7 +276,7 @@ export default function AdminPage() {
                 </p>
                 <div className="mt-4 flex items-center justify-between border-t border-[#453027] pt-3 font-mono text-xs">
                   <span className="text-[#FF6D29]">
-                    Marks: <strong>{entry.totalScore}</strong>/50
+                    Marks: <strong>{entry.totalScore}</strong>/{entry.maxScore || EXAM_CONFIG.maxScore}
                   </span>
                   <span className="text-[#BABABA]">Strikes: {entry.violations}/3</span>
                 </div>
@@ -333,7 +336,7 @@ export default function AdminPage() {
                       <td className="px-4 py-3 text-[#BABABA]">{row.branch}</td>
                       <td className="px-4 py-3 font-mono text-[#BABABA]">{row.section || '—'}</td>
                       <td className="px-4 py-3 font-mono font-bold text-[#FFFFFF]">
-                        {row.totalScore}/{row.maxScore || 50}
+                        {row.totalScore}/{row.maxScore || EXAM_CONFIG.maxScore}
                       </td>
                       <td className="px-4 py-3 font-mono text-[#FF6D29]">
                         {row.violations}/{EXAM_CONFIG.maxViolations}
