@@ -8,26 +8,32 @@ export default function ArrangeCard({
   value,
   onChange,
 }) {
-  const orderedIds = Array.isArray(value) ? value : [];
   const lineMap = Object.fromEntries(question.lines.map((l) => [l.id, l]));
+  const orderedIds = Array.isArray(value) ? value.filter((id) => Boolean(lineMap[id])) : [];
   const remainingLines = question.lines.filter((l) => !orderedIds.includes(l.id));
 
   const handleAdd = (id) => {
-    if (!orderedIds.includes(id)) {
-      onChange([...orderedIds, id]);
-    }
+    onChange((prev) => {
+      const arr = Array.isArray(prev) ? prev.filter((item) => Boolean(lineMap[item])) : [];
+      return arr.includes(id) ? arr : [...arr, id];
+    });
   };
 
   const handleRemove = (id) => {
-    onChange(orderedIds.filter((item) => item !== id));
+    onChange((prev) =>
+      Array.isArray(prev) ? prev.filter((item) => item !== id && Boolean(lineMap[item])) : []
+    );
   };
 
   const handleMove = (index, direction) => {
-    const target = index + direction;
-    if (target < 0 || target >= orderedIds.length) return;
-    const copy = [...orderedIds];
-    [copy[index], copy[target]] = [copy[target], copy[index]];
-    onChange(copy);
+    onChange((prev) => {
+      const arr = Array.isArray(prev) ? prev.filter((item) => Boolean(lineMap[item])) : [];
+      const target = index + direction;
+      if (target < 0 || target >= arr.length) return arr;
+      const copy = [...arr];
+      [copy[index], copy[target]] = [copy[target], copy[index]];
+      return copy;
+    });
   };
 
   const handleClear = () => {
@@ -57,13 +63,15 @@ export default function ArrangeCard({
               ) : (
                 remainingLines.map((line) => (
                   <button
-                    key={line.id}
+                    key={`pool-${line.id}`}
                     type="button"
                     onClick={() => handleAdd(line.id)}
                     className="flex w-full items-center gap-2.5 border border-[#453027] bg-[#161316] px-3 py-2.5 text-left transition-colors hover:border-[#FF6D29] hover:bg-[#453027]/35 sm:gap-3.5 sm:px-4 sm:py-3"
                   >
-                    <span className="font-mono text-xs font-bold text-[#FF6D29] sm:text-sm">+</span>
-                    <code className="font-mono text-xs leading-snug break-words text-[#FFFFFF] sm:text-[15px]">
+                    <span className="shrink-0 font-mono text-xs font-bold text-[#FF6D29] sm:text-sm">
+                      +
+                    </span>
+                    <code className="min-w-0 flex-1 font-mono text-xs leading-snug break-words text-[#FFFFFF] sm:text-[15px]">
                       {line.text}
                     </code>
                   </button>
@@ -96,10 +104,12 @@ export default function ArrangeCard({
                 if (!placedLine) {
                   return (
                     <div
-                      key={slotIdx}
+                      key={`empty-${slotIdx}`}
                       className="flex items-center gap-2.5 border border-dashed border-[#453027] px-3 py-2.5 font-mono text-xs text-[#BABABA]/60 sm:gap-3.5 sm:px-4 sm:py-3 sm:text-sm"
                     >
-                      <span className="w-5 shrink-0 sm:w-6">{String(slotIdx + 1).padStart(2, '0')}</span>
+                      <span className="w-5 shrink-0 sm:w-6">
+                        {String(slotIdx + 1).padStart(2, '0')}
+                      </span>
                       <span>[ ? line {slotIdx + 1} ]</span>
                     </div>
                   );
@@ -107,38 +117,50 @@ export default function ArrangeCard({
 
                 return (
                   <div
-                    key={placedLine.id}
+                    key={`placed-${placedLine.id}`}
                     className="flex items-center justify-between gap-2 border border-[#FF6D29] bg-[#453027]/40 px-3 py-2 sm:gap-2.5 sm:px-4 sm:py-2.5"
                   >
-                    <div className="flex min-w-0 items-center gap-2.5 sm:gap-3.5">
+                    <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3.5">
                       <span className="w-5 shrink-0 font-mono text-xs font-bold text-[#FF6D29] sm:w-6 sm:text-sm">
                         {String(slotIdx + 1).padStart(2, '0')}
                       </span>
-                      <code className="font-mono text-xs leading-snug break-words text-[#FFFFFF] sm:text-[15px]">
+                      <code className="min-w-0 flex-1 font-mono text-xs leading-snug break-words text-[#FFFFFF] sm:text-[15px]">
                         {placedLine.text}
                       </code>
                     </div>
-                    <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
+                    <div className="flex shrink-0 items-center gap-1.5">
                       <button
                         type="button"
+                        aria-label="Move line up"
                         disabled={slotIdx === 0}
-                        onClick={() => handleMove(slotIdx, -1)}
-                        className="border border-[#453027] bg-[#161316] px-2 py-1 font-mono text-xs text-[#BABABA] hover:border-[#FF6D29] hover:text-[#FFFFFF] disabled:opacity-30"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleMove(slotIdx, -1);
+                        }}
+                        className="min-w-[28px] border border-[#453027] bg-[#161316] px-2.5 py-1.5 font-mono text-xs font-bold text-[#BABABA] hover:border-[#FF6D29] hover:text-[#FFFFFF] disabled:opacity-30"
                       >
                         ↑
                       </button>
                       <button
                         type="button"
+                        aria-label="Move line down"
                         disabled={slotIdx === orderedIds.length - 1}
-                        onClick={() => handleMove(slotIdx, 1)}
-                        className="border border-[#453027] bg-[#161316] px-2 py-1 font-mono text-xs text-[#BABABA] hover:border-[#FF6D29] hover:text-[#FFFFFF] disabled:opacity-30"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleMove(slotIdx, 1);
+                        }}
+                        className="min-w-[28px] border border-[#453027] bg-[#161316] px-2.5 py-1.5 font-mono text-xs font-bold text-[#BABABA] hover:border-[#FF6D29] hover:text-[#FFFFFF] disabled:opacity-30"
                       >
                         ↓
                       </button>
                       <button
                         type="button"
-                        onClick={() => handleRemove(placedLine.id)}
-                        className="border border-[#453027] bg-[#161316] px-2 py-1 font-mono text-xs text-[#FF6D29] hover:border-[#FF6D29]"
+                        aria-label="Remove line"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleRemove(placedLine.id);
+                        }}
+                        className="min-w-[28px] border border-[#453027] bg-[#161316] px-2.5 py-1.5 font-mono text-xs font-bold text-[#FF6D29] hover:border-[#FF6D29] hover:bg-[#FF6D29] hover:text-[#161316]"
                       >
                         ×
                       </button>

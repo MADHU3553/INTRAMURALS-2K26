@@ -111,9 +111,11 @@ export default function ExamPage() {
     onMaxViolationsReached: () => finishAndLock('VIOLATION_LIMIT'),
   });
 
-  const handleAnswerChange = (questionId, val) => {
+  const handleAnswerChange = (questionId, valOrUpdater) => {
     setAnswers((prev) => {
-      const next = { ...prev, [questionId]: val };
+      const nextVal =
+        typeof valOrUpdater === 'function' ? valOrUpdater(prev[questionId]) : valOrUpdater;
+      const next = { ...prev, [questionId]: nextVal };
       saveAnswers(next);
       return next;
     });
