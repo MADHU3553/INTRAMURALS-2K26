@@ -45,16 +45,29 @@ export default function StartPage() {
 
   return (
     <div className="min-h-screen bg-[#161316] text-[#FFFFFF]">
-      {/* Section 1: Full-Viewport Hero with Widescreen Poster Background */}
-      <section
-        className="relative z-10 flex min-h-screen flex-col justify-end border-b border-[#453027] bg-[#161316] bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "url('/poster.jpg')" }}
-      >
-        <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center justify-end px-4 pb-6">
-          <div className="flex flex-wrap items-center justify-center gap-4">
+      {/* Section 1: Hero with Mobile-Safe Full Poster + Desktop Widescreen Cover */}
+      <section className="relative z-10 flex min-h-[100dvh] flex-col justify-between border-b border-[#453027] bg-[#161316] sm:justify-end">
+        {/* Desktop Full-Bleed Poster */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 hidden bg-cover bg-center bg-no-repeat sm:block"
+          style={{ backgroundImage: "url('/poster.jpg')" }}
+        />
+
+        {/* Mobile Full Uncropped Poster */}
+        <div className="flex flex-1 items-center justify-center bg-[#161316] pt-4 sm:hidden">
+          <img
+            src="/poster.jpg"
+            alt="The Missing Logic"
+            className="w-full max-h-[65dvh] object-contain"
+          />
+        </div>
+
+        <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center justify-end px-4 py-5 sm:pb-6 sm:pt-0">
+          <div className="flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row sm:gap-4">
             <a
               href="#registration-section"
-              className="border border-[#FF6D29] bg-[#FF6D29] px-7 py-3 text-sm font-bold text-[#161316] hover:border-[#FFFFFF] hover:bg-[#FFFFFF]"
+              className="w-full border border-[#FF6D29] bg-[#FF6D29] px-6 py-3 text-center text-sm font-bold text-[#161316] hover:border-[#FFFFFF] hover:bg-[#FFFFFF] sm:w-auto sm:px-7"
             >
               Register &amp; Start ↓
             </a>
@@ -62,7 +75,7 @@ export default function StartPage() {
               <button
                 type="button"
                 onClick={handleStartExam}
-                className="border border-[#FFFFFF] bg-[#161316] px-6 py-3 text-sm font-semibold text-[#FFFFFF] hover:border-[#FF6D29] hover:text-[#FF6D29]"
+                className="w-full border border-[#FFFFFF] bg-[#161316] px-6 py-3 text-sm font-semibold text-[#FFFFFF] hover:border-[#FF6D29] hover:text-[#FF6D29] sm:w-auto"
               >
                 Resume Active Event →
               </button>
@@ -71,8 +84,8 @@ export default function StartPage() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="relative z-10 border-t border-[#453027] bg-[#161316]/90 px-5 py-3">
-          <div className="mx-auto flex max-w-5xl items-center justify-between text-xs text-[#BABABA]">
+        <div className="relative z-10 border-t border-[#453027] bg-[#161316]/90 px-4 py-3 sm:px-5">
+          <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-1 text-center text-xs text-[#BABABA] sm:flex-row">
             <span>Max Violations: {EXAM_CONFIG.maxViolations}</span>
             <a href="#registration-section" className="font-medium text-[#FF6D29] hover:underline">
               Scroll down for Registration Form ↓
@@ -82,32 +95,32 @@ export default function StartPage() {
       </section>
 
       {/* Section 2: Embedded Registration Form & Start Gate */}
-      <main id="registration-section" className="relative px-4 py-12">
+      <main id="registration-section" className="relative px-3 py-8 sm:px-4 sm:py-12">
         <LogicCanvasBackground />
 
-        <div className="relative z-10 mx-auto max-w-5xl space-y-6">
+        <div className="relative z-10 mx-auto max-w-5xl space-y-4 sm:space-y-6">
           {/* Embedded Google Form (iframe) */}
-          <section className="border border-[#453027] bg-[#161316]/90 p-3">
+          <section className="border border-[#453027] bg-[#161316]/90 p-1.5 sm:p-3">
             <iframe
               title="Initial Registration Form"
               src={EXAM_CONFIG.initialFormEmbedUrl}
-              className="h-[560px] w-full border border-[#453027] bg-[#161316]"
+              className="h-[500px] w-full border border-[#453027] bg-[#161316] sm:h-[560px]"
               loading="lazy"
             >
               Loading registration form...
             </iframe>
           </section>
 
-          {/* Confirmation & Start Exam Gate */}
-          <section className="border border-[#FF6D29] bg-[#161316]/90 p-6">
+          {/* Confirmation & Start Event Gate */}
+          <section className="border border-[#FF6D29] bg-[#161316]/90 p-4 sm:p-6">
             <div className="space-y-4">
               {!hasActiveSession && (
-                <label className="flex cursor-pointer items-center gap-3 border border-[#453027] bg-[#453027]/25 px-4 py-3 hover:border-[#FF6D29]">
+                <label className="flex cursor-pointer items-center gap-3 border border-[#453027] bg-[#453027]/25 px-3.5 py-3 hover:border-[#FF6D29] sm:px-4">
                   <input
                     type="checkbox"
                     checked={checked}
                     onChange={handleCheckbox}
-                    className="h-4 w-4 accent-[#FF6D29]"
+                    className="h-4 w-4 shrink-0 accent-[#FF6D29]"
                   />
                   <span className="text-sm font-medium text-[#FFFFFF]">
                     I have submitted the Initial Form
@@ -121,7 +134,7 @@ export default function StartPage() {
                 </div>
               )}
 
-              <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
+              <div className="flex flex-col items-stretch justify-between gap-3 pt-1 sm:flex-row sm:items-center sm:gap-4">
                 <span className="text-xs text-[#BABABA]">
                   {hasActiveSession
                     ? 'Active session found — your progress is preserved.'
@@ -131,7 +144,7 @@ export default function StartPage() {
                   type="button"
                   disabled={!checked && !hasActiveSession}
                   onClick={handleStartExam}
-                  className={`border px-6 py-3 text-sm font-semibold ${
+                  className={`w-full border px-6 py-3 text-sm font-semibold sm:w-auto ${
                     checked || hasActiveSession
                       ? 'border-[#FF6D29] bg-[#FF6D29] text-[#161316] hover:border-[#FFFFFF] hover:bg-[#FFFFFF] cursor-pointer'
                       : 'border-[#453027] bg-[#453027]/30 text-[#BABABA] cursor-not-allowed'

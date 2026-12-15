@@ -40,18 +40,18 @@ export default function ArrangeCard({
       displayNumber={displayNumber}
       totalQuestions={totalQuestions}
       fullWidthBody={
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-2">
           {/* Left: Scrambled Code Pool */}
           <div className="flex flex-col border border-[#453027] bg-[#161316]">
-            <div className="flex items-center justify-between border-b border-[#453027] bg-[#453027]/30 px-5 py-3 text-sm">
+            <div className="flex items-center justify-between border-b border-[#453027] bg-[#453027]/30 px-3.5 py-2.5 text-xs sm:px-5 sm:py-3 sm:text-sm">
               <span className="font-semibold text-[#FFFFFF]">
-                Scrambled Code Lines ({remainingLines.length} left)
+                Scrambled Lines ({remainingLines.length} left)
               </span>
-              <span className="text-xs text-[#BABABA]">Click to append</span>
+              <span className="text-[11px] text-[#BABABA] sm:text-xs">Tap to add</span>
             </div>
-            <div className="space-y-2.5 p-4 sm:p-5">
+            <div className="space-y-2 p-3 sm:space-y-2.5 sm:p-5">
               {remainingLines.length === 0 ? (
-                <div className="border border-dashed border-[#453027] px-4 py-6 text-center font-mono text-sm text-[#FF6D29]">
+                <div className="border border-dashed border-[#453027] px-4 py-5 text-center font-mono text-xs text-[#FF6D29] sm:py-6 sm:text-sm">
                   All lines placed in execution order
                 </div>
               ) : (
@@ -60,10 +60,10 @@ export default function ArrangeCard({
                     key={line.id}
                     type="button"
                     onClick={() => handleAdd(line.id)}
-                    className="flex w-full items-center gap-3.5 border border-[#453027] bg-[#161316] px-4 py-3 text-left transition-colors hover:border-[#FF6D29] hover:bg-[#453027]/35"
+                    className="flex w-full items-center gap-2.5 border border-[#453027] bg-[#161316] px-3 py-2.5 text-left transition-colors hover:border-[#FF6D29] hover:bg-[#453027]/35 sm:gap-3.5 sm:px-4 sm:py-3"
                   >
-                    <span className="font-mono text-sm font-bold text-[#FF6D29]">+</span>
-                    <code className="font-mono text-sm leading-snug break-words text-[#FFFFFF] sm:text-[15px]">
+                    <span className="font-mono text-xs font-bold text-[#FF6D29] sm:text-sm">+</span>
+                    <code className="font-mono text-xs leading-snug break-words text-[#FFFFFF] sm:text-[15px]">
                       {line.text}
                     </code>
                   </button>
@@ -74,7 +74,7 @@ export default function ArrangeCard({
 
           {/* Right: Ordered Execution Pipeline */}
           <div className="flex flex-col border border-[#453027] bg-[#161316]">
-            <div className="flex items-center justify-between border-b border-[#453027] bg-[#453027]/30 px-5 py-3 text-sm">
+            <div className="flex items-center justify-between border-b border-[#453027] bg-[#453027]/30 px-3.5 py-2.5 text-xs sm:px-5 sm:py-3 sm:text-sm">
               <span className="font-semibold text-[#FFFFFF]">
                 Execution Order ({orderedIds.length}/{question.lines.length})
               </span>
@@ -88,7 +88,7 @@ export default function ArrangeCard({
                 </button>
               )}
             </div>
-            <div className="space-y-2.5 p-4 sm:p-5">
+            <div className="space-y-2 p-3 sm:space-y-2.5 sm:p-5">
               {question.lines.map((_, slotIdx) => {
                 const placedId = orderedIds[slotIdx];
                 const placedLine = placedId ? lineMap[placedId] : null;
@@ -97,9 +97,9 @@ export default function ArrangeCard({
                   return (
                     <div
                       key={slotIdx}
-                      className="flex items-center gap-3.5 border border-dashed border-[#453027] px-4 py-3 font-mono text-sm text-[#BABABA]/60"
+                      className="flex items-center gap-2.5 border border-dashed border-[#453027] px-3 py-2.5 font-mono text-xs text-[#BABABA]/60 sm:gap-3.5 sm:px-4 sm:py-3 sm:text-sm"
                     >
-                      <span className="w-6 shrink-0">{String(slotIdx + 1).padStart(2, '0')}</span>
+                      <span className="w-5 shrink-0 sm:w-6">{String(slotIdx + 1).padStart(2, '0')}</span>
                       <span>[ ? line {slotIdx + 1} ]</span>
                     </div>
                   );
@@ -108,17 +108,17 @@ export default function ArrangeCard({
                 return (
                   <div
                     key={placedLine.id}
-                    className="flex items-center justify-between gap-2.5 border border-[#FF6D29] bg-[#453027]/40 px-4 py-2.5"
+                    className="flex items-center justify-between gap-2 border border-[#FF6D29] bg-[#453027]/40 px-3 py-2 sm:gap-2.5 sm:px-4 sm:py-2.5"
                   >
-                    <div className="flex min-w-0 items-center gap-3.5">
-                      <span className="w-6 shrink-0 font-mono text-sm font-bold text-[#FF6D29]">
+                    <div className="flex min-w-0 items-center gap-2.5 sm:gap-3.5">
+                      <span className="w-5 shrink-0 font-mono text-xs font-bold text-[#FF6D29] sm:w-6 sm:text-sm">
                         {String(slotIdx + 1).padStart(2, '0')}
                       </span>
-                      <code className="font-mono text-sm leading-snug break-words text-[#FFFFFF] sm:text-[15px]">
+                      <code className="font-mono text-xs leading-snug break-words text-[#FFFFFF] sm:text-[15px]">
                         {placedLine.text}
                       </code>
                     </div>
-                    <div className="flex shrink-0 items-center gap-1.5">
+                    <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
                       <button
                         type="button"
                         disabled={slotIdx === 0}

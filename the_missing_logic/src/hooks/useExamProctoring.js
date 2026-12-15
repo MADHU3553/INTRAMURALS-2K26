@@ -8,6 +8,13 @@ import { EXAM_CONFIG } from '../config/examConfig';
  * - Blocks right-click, copy/cut/paste, and DevTools/source shortcuts
  * - Auto-locks when violations reach maxViolations
  */
+function isFullscreenSupported() {
+  return (
+    typeof document !== 'undefined' &&
+    Boolean(document.fullscreenEnabled && document.documentElement?.requestFullscreen)
+  );
+}
+
 export function useExamProctoring({
   enabled,
   initialViolations,
@@ -15,10 +22,11 @@ export function useExamProctoring({
   onViolationUpdate,
   onMaxViolationsReached,
 }) {
+  const canFullscreen = isFullscreenSupported();
   const [violations, setViolations] = useState(initialViolations || 0);
   const [violationLog, setViolationLog] = useState(initialLog || []);
   const [blockReason, setBlockReason] = useState(() =>
-    enabled && !document.fullscreenElement ? 'FULLSCREEN_REQUIRED' : null
+    enabled && canFullscreen && !document.fullscreenElement ? 'FULLSCREEN_REQUIRED' : null
   );
 
   const violationsRef = useRef(violations);
@@ -76,6 +84,10 @@ export function useExamProctoring({
   );
 
   const requestFullscreenAndResume = useCallback(async () => {
+    if (!isFullscreenSupported()) {
+      setBlockReason(null);
+      return;
+    }
     try {
       if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
         await document.documentElement.requestFullscreen();
@@ -92,6 +104,7 @@ export function useExamProctoring({
     if (!enabled) return;
 
     const handleFullscreenChange = () => {
+      if (!isFullscreenSupported()) return;
       if (!document.fullscreenElement) {
         recordViolation('FULLSCREEN_EXIT', 'Exited fullscreen mode during active exam.');
       } else {
@@ -159,7 +172,7 @@ export function useExamProctoring({
     blockReason,
     requestFullscreenAndResume,
     dismissFocusWarning: () => {
-      if (document.fullscreenElement) {
+      if (!isFullscreenSupported() || document.fullscreenElement) {
         setBlockReason(null);
       } else {
         setBlockReason('FULLSCREEN_REQUIRED');

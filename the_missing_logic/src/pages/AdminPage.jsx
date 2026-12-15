@@ -168,20 +168,20 @@ export default function AdminPage() {
   }
 
   return (
-    <div className="relative min-h-screen bg-[#161316] px-4 py-8 text-[#FFFFFF]">
+    <div className="relative min-h-screen bg-[#161316] px-3 py-5 text-[#FFFFFF] sm:px-4 sm:py-8">
       <LogicCanvasBackground />
 
-      <div className="relative z-10 mx-auto max-w-7xl space-y-6">
+      <div className="relative z-10 mx-auto max-w-7xl space-y-5 sm:space-y-6">
         {/* Top Bar */}
-        <header className="logic-panel flex flex-wrap items-center justify-between gap-4 px-6 py-4">
+        <header className="logic-panel flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:gap-4 sm:px-6 sm:py-4">
           <div>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
               <span className="bg-[#FF6D29] px-2.5 py-0.5 font-mono text-xs font-bold text-[#161316]">
                 ADMIN LEADERBOARD
               </span>
               <span className="text-xs text-[#BABABA]">{sourceLabel}</span>
             </div>
-            <h1 className="mt-1.5 text-xl font-bold text-[#FFFFFF]">
+            <h1 className="mt-1.5 text-base font-bold text-[#FFFFFF] sm:text-xl">
               Winner Standings (Ranked by Marks ↓ · Strikes ↑ · Time ↑)
             </h1>
           </div>
@@ -284,7 +284,7 @@ export default function AdminPage() {
 
         {/* Search & Full Table */}
         <section className="logic-panel overflow-hidden">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#453027] bg-[#453027]/30 px-5 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#453027] bg-[#453027]/30 px-4 py-3 sm:px-5">
             <span className="text-xs font-semibold uppercase tracking-wider text-[#FFFFFF]">
               All Participants ({filtered.length})
             </span>
@@ -293,7 +293,7 @@ export default function AdminPage() {
               placeholder="Search name, roll, year, branch, sec..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-64 border border-[#453027] bg-[#161316] px-3 py-1.5 text-xs text-[#FFFFFF] placeholder:text-[#BABABA]/50 focus:border-[#FF6D29] focus:outline-none"
+              className="w-full border border-[#453027] bg-[#161316] px-3 py-1.5 text-xs text-[#FFFFFF] placeholder:text-[#BABABA]/50 focus:border-[#FF6D29] focus:outline-none sm:w-64"
             />
           </div>
 

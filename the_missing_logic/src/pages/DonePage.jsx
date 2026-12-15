@@ -183,39 +183,39 @@ export default function DonePage() {
   if (!state.startTime) return null;
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center bg-[#161316] px-4 py-10 text-[#FFFFFF]">
+    <div className="relative flex min-h-screen items-center justify-center bg-[#161316] px-3 py-6 text-[#FFFFFF] sm:px-4 sm:py-10">
       <LogicCanvasBackground />
 
       <div className="logic-panel relative z-10 w-full max-w-xl">
-        <div className="flex items-center justify-between border-b border-[#453027] bg-[#453027]/35 px-6 py-4">
-          <h1 className="text-lg font-bold text-[#FFFFFF]">Exam Completed</h1>
+        <div className="flex items-center justify-between border-b border-[#453027] bg-[#453027]/35 px-4 py-3.5 sm:px-6 sm:py-4">
+          <h1 className="text-base font-bold text-[#FFFFFF] sm:text-lg">Exam Completed</h1>
           <span className="font-mono text-xs text-[#FF6D29]">LOCKED</span>
         </div>
 
-        <div className="space-y-6 p-6">
+        <div className="space-y-5 p-4 sm:space-y-6 sm:p-6">
           {/* Locked Metrics: Marks, Strikes, Time Taken */}
-          <div className="grid grid-cols-3 gap-3">
-            <div className="border border-[#FF6D29] bg-[#161316] p-4 text-center">
-              <p className="text-xs font-medium text-[#BABABA]">Marks</p>
-              <p className="mt-1.5 font-mono text-2xl font-bold text-[#FF6D29]">
+          <div className="grid grid-cols-3 gap-2 sm:gap-3">
+            <div className="border border-[#FF6D29] bg-[#161316] p-2.5 text-center sm:p-4">
+              <p className="text-[11px] font-medium text-[#BABABA] sm:text-xs">Marks</p>
+              <p className="mt-1 font-mono text-lg font-bold text-[#FF6D29] sm:mt-1.5 sm:text-2xl">
                 {results.totalScore}
-                <span className="text-sm font-normal text-[#BABABA]">/{results.maxScore}</span>
+                <span className="text-xs font-normal text-[#BABABA] sm:text-sm">/{results.maxScore}</span>
               </p>
             </div>
 
-            <div className="border border-[#453027] bg-[#161316] p-4 text-center">
-              <p className="text-xs font-medium text-[#BABABA]">Strikes</p>
-              <p className="mt-1.5 font-mono text-2xl font-bold text-[#FFFFFF]">
+            <div className="border border-[#453027] bg-[#161316] p-2.5 text-center sm:p-4">
+              <p className="text-[11px] font-medium text-[#BABABA] sm:text-xs">Strikes</p>
+              <p className="mt-1 font-mono text-lg font-bold text-[#FFFFFF] sm:mt-1.5 sm:text-2xl">
                 {results.violations}
-                <span className="text-sm font-normal text-[#BABABA]">
+                <span className="text-xs font-normal text-[#BABABA] sm:text-sm">
                   /{EXAM_CONFIG.maxViolations}
                 </span>
               </p>
             </div>
 
-            <div className="border border-[#453027] bg-[#161316] p-4 text-center">
-              <p className="text-xs font-medium text-[#BABABA]">Time Taken</p>
-              <p className="mt-1.5 font-mono text-2xl font-bold text-[#FFFFFF]">
+            <div className="border border-[#453027] bg-[#161316] p-2.5 text-center sm:p-4">
+              <p className="text-[11px] font-medium text-[#BABABA] sm:text-xs">Time Taken</p>
+              <p className="mt-1 font-mono text-lg font-bold text-[#FFFFFF] sm:mt-1.5 sm:text-2xl">
                 {results.timeTakenFormatted}
               </p>
             </div>

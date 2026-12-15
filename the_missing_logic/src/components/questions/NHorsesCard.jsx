@@ -96,7 +96,7 @@ export default function NHorsesCard({
       displayNumber={displayNumber}
       totalQuestions={totalQuestions}
       fullWidthBody={
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+        <div className="grid grid-cols-1 items-center gap-5 sm:gap-8 lg:grid-cols-12">
           {/* Interactive 5x5 Chessboard */}
           <div className="flex justify-center lg:col-span-6">
             <div className="grid grid-cols-5 border-2 border-[#FF6D29] bg-[#161316]">
@@ -113,7 +113,7 @@ export default function NHorsesCard({
                       type="button"
                       onClick={() => toggleSquare(r, c)}
                       aria-label={`Row ${r + 1} Column ${c + 1}`}
-                      className={`relative flex h-14 w-14 items-center justify-center border border-[#453027]/70 text-2xl transition-colors sm:h-16 sm:w-16 xl:h-[74px] xl:w-[74px] xl:text-3xl ${
+                      className={`relative flex h-12 w-12 items-center justify-center border border-[#453027]/70 text-xl transition-colors sm:h-16 sm:w-16 sm:text-2xl xl:h-[74px] xl:w-[74px] xl:text-3xl ${
                         hasHorse
                           ? 'bg-[#FF6D29] text-[#161316]'
                           : isCovered
@@ -126,7 +126,7 @@ export default function NHorsesCard({
                       {hasHorse ? (
                         <span className="font-bold">&#9822;</span>
                       ) : isCovered ? (
-                        <span className="h-2.5 w-2.5 rounded-full bg-[#FF6D29]" />
+                        <span className="h-2 w-2 rounded-full bg-[#FF6D29] sm:h-2.5 sm:w-2.5" />
                       ) : null}
                     </button>
                   );
@@ -136,15 +136,15 @@ export default function NHorsesCard({
           </div>
 
           {/* Controls + Check Validation */}
-          <div className="space-y-4 lg:col-span-6">
-            <div className="border border-[#453027] bg-[#161316] p-5 font-mono text-sm">
+          <div className="space-y-3 sm:space-y-4 lg:col-span-6">
+            <div className="border border-[#453027] bg-[#161316] p-3.5 font-mono text-xs sm:p-5 sm:text-sm">
               <div className="text-[#BABABA]">Horses Placed</div>
-              <div className="mt-1 text-3xl font-bold text-[#FF6D29]">
+              <div className="mt-1 text-2xl font-bold text-[#FF6D29] sm:text-3xl">
                 {placed.length} / {maxHorses}
               </div>
             </div>
 
-            <div className="border border-[#453027] bg-[#453027]/15 p-4 text-sm leading-relaxed text-[#BABABA]">
+            <div className="border border-[#453027] bg-[#453027]/15 p-3.5 text-xs leading-relaxed text-[#BABABA] sm:p-4 sm:text-sm">
               Click squares to place or remove <strong className="text-[#FFFFFF]">5 horses (&#9822;)</strong>,
               then click <strong className="text-[#FF6D29]">Check Placement</strong> to verify that
               all 25 squares are occupied or attacked.

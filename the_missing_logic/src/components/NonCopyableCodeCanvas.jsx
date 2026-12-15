@@ -150,16 +150,17 @@ export default function NonCopyableCodeCanvas({
     return code ? code.split('\n') : [];
   }, [code, linesOverride]);
 
-  const lineHeight = compact ? 30 : 34;
-  const padX = compact ? 18 : 20;
-  const padY = compact ? 12 : 16;
-  const gutterWidth = compact ? 42 : 46;
+  const isNarrow = canvasWidth < 460;
+  const lineHeight = isNarrow ? 25 : compact ? 30 : 34;
+  const padX = isNarrow ? 12 : compact ? 18 : 20;
+  const padY = isNarrow ? 10 : compact ? 12 : 16;
+  const gutterWidth = isNarrow ? 28 : compact ? 42 : 46;
 
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return undefined;
     const updateWidth = () => {
-      setCanvasWidth(Math.max(300, el.clientWidth));
+      setCanvasWidth(Math.max(220, el.clientWidth));
     };
     updateWidth();
     window.addEventListener('resize', updateWidth);
@@ -176,10 +177,10 @@ export default function NonCopyableCodeCanvas({
 
   const visualRows = useMemo(() => {
     const availW = Math.max(
-      180,
-      canvasWidth - padX * 2 - gutterWidth - (interactiveLineIds ? 84 : 8)
+      140,
+      canvasWidth - padX * 2 - gutterWidth - (interactiveLineIds ? 74 : 6)
     );
-    const approxCharW = compact ? 8.2 : 8.8;
+    const approxCharW = isNarrow ? 7.0 : compact ? 8.2 : 8.8;
     const maxChars = Math.max(22, Math.floor(availW / approxCharW));
 
     const rows = [];
@@ -215,7 +216,7 @@ export default function NonCopyableCodeCanvas({
       }
     });
     return rows;
-  }, [lines, canvasWidth, interactiveLineIds, padX, gutterWidth, compact]);
+  }, [lines, canvasWidth, interactiveLineIds, padX, gutterWidth, compact, isNarrow]);
 
   const totalHeight = Math.max(72, visualRows.length * lineHeight + padY * 2);
 
@@ -244,9 +245,11 @@ export default function NonCopyableCodeCanvas({
     ctx.lineTo(gutterWidth + 8, totalHeight);
     ctx.stroke();
 
-    const fontSpec = compact
-      ? '500 13.5px "JetBrains Mono", ui-monospace, monospace'
-      : '500 14.5px "JetBrains Mono", ui-monospace, monospace';
+    const fontSpec = isNarrow
+      ? '500 11.5px "JetBrains Mono", ui-monospace, monospace'
+      : compact
+        ? '500 13.5px "JetBrains Mono", ui-monospace, monospace'
+        : '500 14.5px "JetBrains Mono", ui-monospace, monospace';
     ctx.font = fontSpec;
     ctx.textBaseline = 'middle';
 
@@ -275,7 +278,7 @@ export default function NonCopyableCodeCanvas({
         ctx.textAlign = 'left';
       }
 
-      const startX = gutterWidth + 22;
+      const startX = gutterWidth + (isNarrow ? 14 : 22);
 
       if (!hasGap) {
         drawSyntaxTokens(ctx, row.text, startX, yMid);
@@ -286,9 +289,9 @@ export default function NonCopyableCodeCanvas({
 
         const isPatched = Boolean(patchPreview && String(patchPreview).trim().length > 0);
         const badgeText = isPatched ? String(patchPreview) : '[ ? ]';
-        const badgePadX = 8;
+        const badgePadX = isNarrow ? 5 : 8;
         const badgeW = ctx.measureText(badgeText).width + badgePadX * 2;
-        const badgeH = 26;
+        const badgeH = isNarrow ? 20 : 26;
         const badgeY = yMid - badgeH / 2;
 
         ctx.fillStyle = isPatched ? '#FF6D29' : '#161316';
@@ -332,6 +335,7 @@ export default function NonCopyableCodeCanvas({
     padY,
     gutterWidth,
     compact,
+    isNarrow,
   ]);
 
   const langBadge = lang === 'sql' ? 'SQL' : 'Pseudocode';
@@ -344,7 +348,7 @@ export default function NonCopyableCodeCanvas({
       className="relative w-full select-none overflow-hidden rounded-sm border border-[#453027] bg-[#1B181B]"
     >
       {/* LeetCode-style Editor Header */}
-      <div className="flex items-center justify-between border-b border-[#453027] bg-[#161316] px-5 py-2.5">
+      <div className="flex items-center justify-between border-b border-[#453027] bg-[#161316] px-3.5 py-2 sm:px-5 sm:py-2.5">
         <div className="flex items-center gap-2">
           <span className="h-2.5 w-2.5 rounded-full bg-[#FF6D29]" />
           <span className="font-mono text-xs font-semibold text-[#BABABA]">{langBadge}</span>

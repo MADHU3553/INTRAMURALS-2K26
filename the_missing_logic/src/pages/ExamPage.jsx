@@ -190,37 +190,39 @@ export default function ExamPage() {
         </div>
       )}
 
-      {/* Enlarged Header Bar with Larger Text Elements */}
+      {/* Responsive Header Bar */}
       <header className="sticky top-0 z-30 border-b border-[#453027] bg-[#161316]/95">
-        <div className="mx-auto flex w-full max-w-[1220px] flex-wrap items-center justify-between gap-4 px-5 py-3.5 sm:px-6">
-          <div className="flex items-center gap-5">
-            <span className="bg-[#FF6D29] px-3.5 py-1.5 text-sm font-bold tracking-wide text-[#161316]">
+        <div className="mx-auto flex w-full max-w-[1220px] flex-wrap items-center justify-between gap-2 px-3 py-2.5 sm:gap-4 sm:px-6 sm:py-3.5">
+          <div className="flex items-center">
+            <span className="bg-[#FF6D29] px-2.5 py-1 text-xs font-bold tracking-wide text-[#161316] sm:px-3.5 sm:py-1.5 sm:text-sm">
               The Missing Logic
             </span>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-3">
             {/* Strike Indicator */}
-            <div className="flex items-center gap-2 border border-[#453027] bg-[#161316] px-3 py-1.5">
-              <span className="text-xs font-medium text-[#BABABA] sm:text-sm">Strikes</span>
+            <div className="flex items-center gap-1.5 border border-[#453027] bg-[#161316] px-2 py-1 sm:gap-2 sm:px-3 sm:py-1.5">
+              <span className="hidden text-xs font-medium text-[#BABABA] sm:inline sm:text-sm">
+                Strikes
+              </span>
               {Array.from({ length: EXAM_CONFIG.maxViolations }).map((_, i) => (
                 <span
                   key={i}
-                  className={`h-3 w-3.5 border ${
+                  className={`h-2.5 w-2.5 border sm:h-3 sm:w-3.5 ${
                     i < violations
                       ? 'border-[#FF6D29] bg-[#FF6D29]'
                       : 'border-[#453027] bg-[#453027]/30'
                   }`}
                 />
               ))}
-              <span className="ml-0.5 font-mono text-sm font-bold text-[#FFFFFF]">
+              <span className="ml-0.5 font-mono text-xs font-bold text-[#FFFFFF] sm:text-sm">
                 {violations}/{EXAM_CONFIG.maxViolations}
               </span>
             </div>
 
             {/* 45-Minute Countdown Timer */}
             <div
-              className={`border px-3.5 py-1.5 font-mono text-base font-bold ${
+              className={`border px-2.5 py-1 font-mono text-xs font-bold sm:px-3.5 sm:py-1.5 sm:text-base ${
                 isTimeCritical
                   ? 'border-[#FF6D29] bg-[#FF6D29] text-[#161316]'
                   : 'border-[#453027] bg-[#453027]/40 text-[#FF6D29]'
@@ -232,7 +234,7 @@ export default function ExamPage() {
             <button
               type="button"
               onClick={() => setShowSubmitConfirm(true)}
-              className="border border-[#FF6D29] bg-[#FF6D29] px-5 py-2 text-sm font-bold text-[#161316] hover:border-[#FFFFFF] hover:bg-[#FFFFFF]"
+              className="border border-[#FF6D29] bg-[#FF6D29] px-3 py-1.5 text-xs font-bold text-[#161316] hover:border-[#FFFFFF] hover:bg-[#FFFFFF] sm:px-5 sm:py-2 sm:text-sm"
             >
               Finish
             </button>
@@ -240,9 +242,9 @@ export default function ExamPage() {
         </div>
       </header>
 
-      {/* Main Interactive Arena — sized at ~80% width without vertical empty stretching */}
+      {/* Main Interactive Arena — clean mobile margins, ~80% desktop container */}
       <main
-        className={`relative z-10 mx-auto flex w-full max-w-[1220px] flex-1 flex-col justify-center gap-4 px-5 py-5 sm:px-6 ${
+        className={`relative z-10 mx-auto flex w-full max-w-[1220px] flex-1 flex-col justify-center gap-3 px-3 py-3 sm:gap-4 sm:px-6 sm:py-5 ${
           blockReason ? 'pointer-events-none blur-sm' : ''
         }`}
       >
@@ -299,12 +301,12 @@ export default function ExamPage() {
           )}
 
           {/* Footer Dock — Clean without Flag for Review, rail-aligned with active frame */}
-          <div className="flex items-center justify-between border border-[#453027] bg-[#161316]/95 px-6 py-3.5">
+          <div className="flex items-center justify-between gap-2 border border-[#453027] bg-[#161316]/95 px-3.5 py-2.5 sm:px-6 sm:py-3.5">
             <button
               type="button"
               disabled={currentIndex === 0}
               onClick={() => goToIndex(Math.max(0, currentIndex - 1))}
-              className={`border px-5 py-2.5 text-sm font-semibold ${
+              className={`border px-4 py-2 text-xs font-semibold sm:px-5 sm:py-2.5 sm:text-sm ${
                 currentIndex === 0
                   ? 'border-[#453027]/50 bg-[#161316] text-[#BABABA]/40 cursor-not-allowed'
                   : 'border-[#453027] bg-[#453027]/30 text-[#FFFFFF] hover:border-[#FF6D29]'
@@ -317,7 +319,7 @@ export default function ExamPage() {
               <button
                 type="button"
                 onClick={() => goToIndex(Math.min(orderedQuestions.length - 1, currentIndex + 1))}
-                className="border border-[#FF6D29] bg-[#FF6D29] px-6 py-2.5 text-sm font-bold text-[#161316] hover:border-[#FFFFFF] hover:bg-[#FFFFFF]"
+                className="border border-[#FF6D29] bg-[#FF6D29] px-5 py-2 text-xs font-bold text-[#161316] hover:border-[#FFFFFF] hover:bg-[#FFFFFF] sm:px-6 sm:py-2.5 sm:text-sm"
               >
                 Next →
               </button>
@@ -325,7 +327,7 @@ export default function ExamPage() {
               <button
                 type="button"
                 onClick={() => setShowSubmitConfirm(true)}
-                className="border border-[#FF6D29] bg-[#FF6D29] px-6 py-2.5 text-sm font-bold text-[#161316] hover:border-[#FFFFFF] hover:bg-[#FFFFFF]"
+                className="border border-[#FF6D29] bg-[#FF6D29] px-5 py-2 text-xs font-bold text-[#161316] hover:border-[#FFFFFF] hover:bg-[#FFFFFF] sm:px-6 sm:py-2.5 sm:text-sm"
               >
                 Finish &amp; Submit →
               </button>

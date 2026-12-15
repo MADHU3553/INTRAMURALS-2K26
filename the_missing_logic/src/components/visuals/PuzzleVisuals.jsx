@@ -55,12 +55,12 @@ const MARBLE_BOXES = [
  */
 export function LockersDiagram() {
   return (
-    <div className="space-y-3 border border-[#453027] bg-[#161316] p-4 sm:p-5">
+    <div className="space-y-3 border border-[#453027] bg-[#161316] p-3.5 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
         <span className="font-semibold text-[#FFFFFF]">
           Sample Pass Trace (First 12 of 1,000 Lockers)
         </span>
-        <div className="flex items-center gap-4 font-mono text-xs">
+        <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] sm:gap-4 sm:text-xs">
           <span className="flex items-center gap-1.5 text-[#FFFFFF]">
             <span className="inline-block h-2.5 w-2.5 bg-[#FF6D29]" />
             OPEN
@@ -71,12 +71,42 @@ export function LockersDiagram() {
           </span>
           <span className="flex items-center gap-1.5 text-[#BABABA]">
             <span className="inline-block h-2.5 w-2.5 border border-[#FFFFFF]" />
-            Toggled in Pass
+            Toggled
           </span>
         </div>
       </div>
 
-      <div className="space-y-2.5 overflow-x-auto">
+      {/* Mobile: 6-column x 2-row compact trace per Pass (zero horizontal scroll) */}
+      <div className="space-y-2.5 sm:hidden">
+        {PASS_ROWS.map((row) => (
+          <div key={row.label} className="space-y-1.5 border border-[#453027]/70 bg-[#453027]/10 p-2.5">
+            <div className="flex items-baseline justify-between font-mono text-xs">
+              <span className="font-bold text-[#FF6D29]">{row.label}</span>
+              <span className="text-[11px] text-[#BABABA]">{row.rule}</span>
+            </div>
+            <div className="grid grid-cols-6 gap-1">
+              {row.states.map((cell) => (
+                <div
+                  key={cell.num}
+                  className={`flex flex-col items-center justify-center border py-1 font-mono ${
+                    cell.open
+                      ? 'border-[#FF6D29] bg-[#FF6D29] text-[#161316]'
+                      : 'border-[#453027] bg-[#453027]/20 text-[#BABABA]'
+                  } ${cell.toggled ? 'ring-1 ring-[#FFFFFF]' : ''}`}
+                >
+                  <span className="text-[11px] font-bold">#{cell.num}</span>
+                  <span className="text-[8px] font-semibold leading-tight">
+                    {cell.open ? 'OPEN' : 'SHUT'}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Tablet/Desktop: Single 12-column row trace per Pass */}
+      <div className="hidden space-y-2.5 overflow-x-auto sm:block">
         {PASS_ROWS.map((row) => (
           <div
             key={row.label}
@@ -105,7 +135,7 @@ export function LockersDiagram() {
         ))}
       </div>
 
-      <p className="text-xs text-[#BABABA]">
+      <p className="text-[11px] text-[#BABABA] sm:text-xs">
         Pattern continues sequentially for Pass 4, Pass 5, …, Pass 1000 across all 1,000 lockers.
       </p>
     </div>
@@ -120,25 +150,25 @@ export function MarbleBoxVisual() {
   const totalMarbles = MARBLE_BOXES.reduce((sum, item) => sum + item.count, 0);
 
   return (
-    <div className="space-y-3 border border-[#453027] bg-[#161316] p-4 sm:p-5">
+    <div className="space-y-3 border border-[#453027] bg-[#161316] p-3.5 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-        <span className="font-semibold text-[#FFFFFF]">Box Contents (Static Overview)</span>
+        <span className="font-semibold text-[#FFFFFF]">Box Contents</span>
         <span className="font-mono text-[#BABABA]">
           Total Marbles: <strong className="text-[#FF6D29]">{totalMarbles}</strong>
         </span>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
         {MARBLE_BOXES.map((box) => (
           <div
             key={box.key}
             style={{ backgroundColor: box.bg, borderColor: box.border }}
-            className="flex flex-col items-center justify-center border-2 px-4 py-5 text-[#FFFFFF]"
+            className="flex flex-col items-center justify-center border-2 px-3 py-3.5 text-[#FFFFFF] sm:px-4 sm:py-5"
           >
             <span className="text-xs font-semibold uppercase tracking-wider opacity-95 sm:text-sm">
               {box.label}
             </span>
-            <span className="mt-1.5 font-mono text-4xl font-bold leading-none">
+            <span className="mt-1 font-mono text-3xl font-bold leading-none sm:mt-1.5 sm:text-4xl">
               {box.count}
             </span>
           </div>

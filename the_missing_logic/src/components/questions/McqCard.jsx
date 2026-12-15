@@ -26,13 +26,13 @@ export default function McqCard({
       totalQuestions={totalQuestions}
       patchPreview={selectedOption ? selectedOption.text : ''}
       rightPane={
-        <div className="space-y-3.5">
-          <p className="text-sm text-[#BABABA]">
+        <div className="space-y-2.5 sm:space-y-3.5">
+          <p className="text-xs text-[#BABABA] sm:text-sm">
             Select a patch below to inject it live into the <span className="font-mono text-[#FF6D29]">[ ? ]</span> slot:
           </p>
 
           {/* Vertical 4-option stack */}
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-2.5 sm:gap-3">
             {orderedIds.map((stableId, idx) => {
               const opt = optionMap[stableId];
               if (!opt) return null;
@@ -44,15 +44,15 @@ export default function McqCard({
                   key={opt.id}
                   type="button"
                   onClick={() => onChange(opt.id)}
-                  className={`flex w-full items-center justify-between gap-3 border px-4 py-3.5 text-left transition-colors ${
+                  className={`flex w-full items-center justify-between gap-2.5 border px-3 py-3 text-left transition-colors sm:gap-3 sm:px-4 sm:py-3.5 ${
                     isSelected
                       ? 'border-[#FF6D29] bg-[#453027]/55 text-[#FFFFFF]'
                       : 'border-[#453027] bg-[#161316] text-[#BABABA] hover:border-[#FF6D29] hover:text-[#FFFFFF]'
                   }`}
                 >
-                  <div className="flex min-w-0 items-center gap-3.5">
+                  <div className="flex min-w-0 items-center gap-2.5 sm:gap-3.5">
                     <span
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center border font-mono text-sm font-bold ${
+                      className={`flex h-7 w-7 shrink-0 items-center justify-center border font-mono text-xs font-bold sm:h-8 sm:w-8 sm:text-sm ${
                         isSelected
                           ? 'border-[#FF6D29] bg-[#FF6D29] text-[#161316]'
                           : 'border-[#453027] bg-[#453027]/30 text-[#BABABA]'
@@ -60,11 +60,11 @@ export default function McqCard({
                     >
                       {displayKey}
                     </span>
-                    <code className="font-mono text-sm leading-snug break-words text-[#FFFFFF] sm:text-[15px]">
+                    <code className="font-mono text-xs leading-snug break-words text-[#FFFFFF] sm:text-[15px]">
                       {opt.text}
                     </code>
                   </div>
-                  <span className="shrink-0 font-mono text-xs font-bold text-[#FF6D29]">
+                  <span className="shrink-0 font-mono text-[10px] font-bold text-[#FF6D29] sm:text-xs">
                     {isSelected ? 'APPLIED' : ''}
                   </span>
                 </button>
